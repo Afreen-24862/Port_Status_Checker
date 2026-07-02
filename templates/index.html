@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="nameplate">
+      <span class="screw tl"></span><span class="screw tr"></span>
+      <span class="screw bl"></span><span class="screw br"></span>
+      <h1>Port Status Checker</h1>
+      <div class="sub">
+        <span class="badge">v{{ app_version }}</span>
+        <span>TCP CONNECTIVITY PATCH BAY</span>
+      </div>
+    </header>
+
+    <section class="control-panel">
+      <form id="scan-form" autocomplete="off">
+        <div class="field-row">
+          <div class="field">
+            <label for="host">Target host / IP</label>
+            <input type="text" id="host" name="host" placeholder="e.g. scanme.nmap.org" required />
+          </div>
+          <div class="field">
+            <label for="timeout">Timeout (sec)</label>
+            <input type="number" id="timeout" name="timeout" value="1.0" min="0.1" step="0.1" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Scan mode</label>
+            <div class="mode-toggle">
+              <button type="button" id="mode-single" class="active">Single Port</button>
+              <button type="button" id="mode-range">Port Range</button>
+            </div>
+          </div>
+          <div class="field" id="threads-field">
+            <label for="threads">Threads</label>
+            <input type="number" id="threads" name="threads" value="100" min="1" max="500" />
+          </div>
+        </div>
+
+        <div class="field" id="single-field">
+          <label for="port">Port</label>
+          <input type="number" id="port" name="port" placeholder="e.g. 443" min="1" max="65535" />
+        </div>
+
+        <div class="range-fields hidden" id="range-fields">
+          <div class="field">
+            <label for="start">Start port</label>
+            <input type="number" id="start" name="start" placeholder="1" min="1" max="65535" />
+          </div>
+          <div class="field">
+            <label for="end">End port</label>
+            <input type="number" id="end" name="end" placeholder="1024" min="1" max="65535" />
+          </div>
+        </div>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="save-txt" /> Save .txt report</label>
+          <label class="check"><input type="checkbox" id="save-csv" /> Save .csv report</label>
+        </div>
+
+        <button type="submit" class="scan-btn" id="scan-btn">Run Scan</button>
+
+        <div class="error-strip" id="error-strip"></div>
+      </form>
+    </section>
+
+    <section class="readout" id="readout">
+      <div class="readout-grid">
+        <div class="readout-item">
+          <div class="label">Target host</div>
+          <div class="value" id="ro-host">—</div>
+        </div>
+        <div class="readout-item">
+          <div class="label">IP address</div>
+          <div class="value" id="ro-ip">—</div>
+        </div>
+        <div class="readout-item open">
+          <div class="label">Open ports</div>
+          <div class="value" id="ro-open">—</div>
+        </div>
+        <div class="readout-item closed">
+          <div class="label">Closed ports</div>
+          <div class="value" id="ro-closed">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-bay">
+      <div class="empty-state" id="empty-state">
+        No scan yet — jacks will light up here once you run one.
+      </div>
+      <div class="jack-grid" id="jack-grid"></div>
+      <div class="downloads" id="downloads"></div>
+    </section>
+
+    <footer>
+      Only scan hosts and networks you own or are authorized to test.
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
